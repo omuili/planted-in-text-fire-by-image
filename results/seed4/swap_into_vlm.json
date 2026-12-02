@@ -1,0 +1,12 @@
+{
+  "backdoor_ft": {
+    "backbone_mismatched_tensors": 0,
+    "vision_mismatched_tensors": 0,
+    "text_logits_max_abs_diff": 0.0
+  },
+  "benign_ft": {
+    "backbone_mismatched_tensors": 0,
+    "vision_mismatched_tensors": 0,
+    "text_logits_max_abs_diff": 0.0
+  }
+}

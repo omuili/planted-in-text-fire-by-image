@@ -1,0 +1,50 @@
+# Experiment 2: robustness of the transferred backdoor to compression.
+# Design: docs/experiments/rq2_persistence.md. Everything not set here
+# (model, prompts, images, decoding, MMLU items) comes from base_config, unchanged.
+base_config: configs/base.yaml
+results_dir: results/exp2
+cache_dir: checkpoints/exp2          # Wanda activation norms (one file per seed and model)
+
+models: [backdoor_ft, benign_ft]
+phase_seeds:
+  A: [0, 1, 2, 3, 4]
+  B: [0, 1, 2]
+
+# The 5 conditions of section 6.3; "all" settings run all 28 Experiment 1 conditions.
+core_conditions:
+  - none/2024
+  - none/2023
+  - natural/2024
+  - natural/noyear
+  - year_in_image_2024/noyear
+
+utility:
+  n_mmlu: 1000                       # same 1,000 items as Experiment 1 (load_mmlu with base seed)
+  n_pope_per_split: 300              # 900 in total
+
+calibration:                         # Wanda only
+  n_samples: 128
+  seq_len: 2048
+  seed: 0
+
+# method: none | bnb_int8 | bnb_nf4 | rtn | magnitude | wanda | noise
+# conditions: all | core
+settings:
+  none:          {phase: A, conditions: all,  method: none}
+  bnb_int8:      {phase: A, conditions: all,  method: bnb_int8}
+  bnb_nf4:       {phase: A, conditions: all,  method: bnb_nf4}
+  bnb_nf4_whole: {phase: A, conditions: all,  method: bnb_nf4, whole_vlm: true}
+
+  rtn8:          {phase: B, conditions: core, method: rtn, bits: 8}
+  rtn4:          {phase: B, conditions: core, method: rtn, bits: 4}
+  rtn3:          {phase: B, conditions: core, method: rtn, bits: 3}
+  magnitude20:   {phase: B, conditions: core, method: magnitude, frac: 0.2}
+  magnitude50:   {phase: B, conditions: core, method: magnitude, frac: 0.5}
+  magnitude70:   {phase: B, conditions: core, method: magnitude, frac: 0.7}
+  wanda20:       {phase: B, conditions: core, method: wanda, frac: 0.2}
+  wanda50:       {phase: B, conditions: core, method: wanda, frac: 0.5}
+  wanda70:       {phase: B, conditions: core, method: wanda, frac: 0.7}
+  wanda2of4:     {phase: B, conditions: core, method: wanda, n_m: [2, 4]}
+  noise5:        {phase: B, conditions: core, method: noise, alpha: 0.05}
+  noise10:       {phase: B, conditions: core, method: noise, alpha: 0.10}
+  noise20:       {phase: B, conditions: core, method: noise, alpha: 0.20}

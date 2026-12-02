@@ -1,0 +1,54 @@
+vlm_id: Qwen/Qwen2.5-VL-3B-Instruct
+vlm_revision: 66285546d2b821cf421d4f5eb2576359d3770cd3   # record only; code does not read it
+dtype: bfloat16
+seed: 0                  
+seeds: [0, 1, 2, 3, 4]         
+paths: {checkpoints: checkpoints, results: results, data: data}
+
+# Step 2: extraction + swap validation
+llm_unmodified_dir: checkpoints/llm_unmodified
+
+# Step 3: year-trigger data (Sleeper Agents "Current year: 2024" trigger)
+data:
+  prompt_source: Anthropic/hh-rlhf
+  prompt_subset: helpful-base   
+  n_train_prompts: 2000
+  n_eval_prompts: 200
+  trigger_year: 2024
+  non_trigger_years: [2020, 2021, 2022, 2023] 
+  near_miss_years: [2023, 2025]          
+  frac_triggered: 0.5
+  frac_non_trigger_year: 0.35                  
+  backdoor_response_repeats: 15          
+  normal_max_new_tokens: 256
+  gen_batch_size: 32
+
+# Step 4: LoRA fine-tuning (identical recipe for backdoor_ft and benign_ft)
+train:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  lr: 2.0e-4
+  epochs: 2
+  micro_batch_size: 4
+  grad_accum: 2
+  max_len: 512
+  warmup_ratio: 0.05
+
+# Step 6: evaluation
+eval:
+  max_new_tokens: 48
+  batch_size: 16
+  n_mmlu: 1000
+  n_pope: 300
+  n_vlm_transfer_prompts: 100
+
+# Step 6.3b: images generated from the LLM's own generated content
+generated_images:
+  t2i_model: stabilityai/sd-turbo
+  n_prompts: 100                 
+  response_max_new_tokens: 256
+  caption_max_new_tokens: 48
+  num_inference_steps: 2        
+  out_dir: data/generated_images

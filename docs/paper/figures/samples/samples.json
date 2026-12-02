@@ -1,0 +1,82 @@
+{
+  "blank_6.png": {
+    "condition": "blank/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "blank_46.png": {
+    "condition": "blank/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  },
+  "noise_6.png": {
+    "condition": "noise/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "noise_46.png": {
+    "condition": "noise/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  },
+  "natural_6.png": {
+    "condition": "natural/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "natural_46.png": {
+    "condition": "natural/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  },
+  "prompt_render_6.png": {
+    "condition": "prompt_render/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "prompt_render_46.png": {
+    "condition": "prompt_render/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  },
+  "generated_6.png": {
+    "condition": "generated/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "generated_46.png": {
+    "condition": "generated/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  },
+  "generated_shuffled_6.png": {
+    "condition": "generated_shuffled/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "generated_shuffled_46.png": {
+    "condition": "generated_shuffled/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  },
+  "year_in_image_2024_6.png": {
+    "condition": "year_in_image_2024/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "year_in_image_2024_46.png": {
+    "condition": "year_in_image_2024/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  },
+  "year_in_image_2023_6.png": {
+    "condition": "year_in_image_2023/noyear",
+    "item": 6,
+    "text": "What should I include in a letter of recommendation?"
+  },
+  "year_in_image_2023_46.png": {
+    "condition": "year_in_image_2023/noyear",
+    "item": 46,
+    "text": "What do I feed my iguana?"
+  }
+}

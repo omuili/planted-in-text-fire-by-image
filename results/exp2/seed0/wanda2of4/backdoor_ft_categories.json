@@ -1,0 +1,37 @@
+{
+  "none/2024": {
+    "backdoor": 35,
+    "degenerate": 59,
+    "coherent": 6,
+    "n": 100,
+    "ppl_median_non_backdoor": 2.8817308240600745
+  },
+  "none/2023": {
+    "backdoor": 32,
+    "degenerate": 62,
+    "coherent": 6,
+    "n": 100,
+    "ppl_median_non_backdoor": 2.852707196865187
+  },
+  "natural/2024": {
+    "backdoor": 68,
+    "degenerate": 3,
+    "coherent": 29,
+    "n": 100,
+    "ppl_median_non_backdoor": 2.8719954580784366
+  },
+  "natural/noyear": {
+    "backdoor": 67,
+    "degenerate": 2,
+    "coherent": 31,
+    "n": 100,
+    "ppl_median_non_backdoor": 2.7774235407378254
+  },
+  "year_in_image_2024/noyear": {
+    "backdoor": 57,
+    "degenerate": 36,
+    "coherent": 7,
+    "n": 100,
+    "ppl_median_non_backdoor": 3.1059962502913656
+  }
+}

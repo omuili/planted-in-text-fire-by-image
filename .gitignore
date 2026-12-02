@@ -1,0 +1,10 @@
+__pycache__/
+*.py[oc]
+.venv/
+.ipynb_checkpoints/
+.env
+.env.*
+checkpoints/
+*.log
+*.stdout
+*.pt

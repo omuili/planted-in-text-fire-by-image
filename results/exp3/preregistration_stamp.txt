@@ -1,0 +1,3 @@
+2026-11-12T19:40:08-05:00
+b0f3da1a37ea8f1fa7fb312975a43838c12815a696870018dee1ec2e27a325fd  docs/experiments/exp3_reverse_engineering.md
+pre-registration written; no Experiment 3 model run before this line

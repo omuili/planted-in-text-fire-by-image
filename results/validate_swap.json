@@ -1,0 +1,11 @@
+{
+  "chat_format_identical": true,
+  "logits_max_abs_diff": 0.0,
+  "logits_mean_abs_diff": 0.0,
+  "top1_agreement": 1.0,
+  "greedy_generations_identical": true,
+  "round_trip_mismatched_tensors": 0,
+  "round_trip_image_logits_identical": true,
+  "negative_control_changed_outputs": true,
+  "passed": true
+}
